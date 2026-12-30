@@ -8,7 +8,7 @@ A free pixel run-and-gun game that plays in your web browser. Evil turnips have 
 2. Unzip it.
 3. Open **index.html** in your browser.
 
-It works with an Xbox controller, a keyboard, or a touch screen. The controls are listed under **How to play** on the title screen. The game starts at 30% volume, and you can change it in Options.
+It works with an Xbox controller, a keyboard, or a touch screen. The controls are listed under **How to play** on the title screen. The game starts quiet on purpose, and you can change it in Options.
 
 ## What's in here
 
@@ -19,4 +19,4 @@ It works with an Xbox controller, a keyboard, or a touch screen. The controls ar
 
 ## Credits
 
-Pixel art made with PixelLab. Built with Claude.
+Pixel art made with PixelLab. Songs by Urban Struggle, made with musicai.ai. Built with Claude.

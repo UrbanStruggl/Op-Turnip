@@ -1,7 +1,7 @@
 // SOUND. Everything is made live, no sound files. Two volume channels: music and effects.
 // Every effect is a little different each time it plays, and the music is written as it goes, so it doesn't loop.
 // vol is the overall volume. It starts at 30% on purpose, so the game never blasts anyone's ears.
-const SET = { vol: .3, music: .6, sfx: .8, shake: 1, soft: false };
+const SET = { vol: .3, music: .6, sfx: .2, shake: 1, soft: false };
 try { Object.assign(SET, JSON.parse(localStorage.getItem('uprising-set') || '{}')) } catch (e) { }
 const saveSet = () => { try { localStorage.setItem('uprising-set', JSON.stringify(SET)) } catch (e) { } };
 let ac = null, busA = null, busS = null, busM = null, duck = null, nb = null;
@@ -93,5 +93,9 @@ function musicStep(q) { const { S, r, t: n, dt } = q, s = q.step % 16, bar = Mat
   // tune: rests in the intro and the break, changes a little every time round
   if (sec !== 0 && !brk || (B && bar > 1)) { const P = inB ? q.B : q.A, ans = bar % 2; for (const [a, d, l] of P) if (a === s && r() > .07 && !(B && bar % 4 === 0)) { const shift = ans ? (last ? -d + 0 : [0, 1, -1][bar % 3]) : 0, m = deg(S, d + shift + (inB ? 2 : 0) + (r() < .08 ? 1 : 0)) + (st === 'synth' || st === 'doom' ? 24 : st === 'funk' ? 24 : 12) + (sec === 7 ? 12 * (st !== 'march' ? 0 : 1) : 0); note(at, m, dt * l * .92, S.lead, S.lv * (.85 + r() * .25), { cut: S.cut, slide: r() < .16 ? .94 : 0, vib: l > 3, att: st === 'doom' ? .08 : .01 }); if (inB && st !== 'doom' && r() < .5) note(at, m - 12 + (S.sc.includes(((m - S.key + 3) % 12 + 12) % 12) ? 3 : 4) , dt * l * .85, S.lead, S.lv * .4, { cut: S.cut * .8 }) } }
   q.step++; q.t += q.dt }
+// real songs that loop on the beat: one for the title screen, menus and levels, one for bosses. If a file isn't there, the made-up music plays instead
+const TRACKS = { title: { from: 2, to: 130, vol: .26 }, boss: { from: 2.43526, to: 126.20227, vol: 0.266 } }; let trackOn = null;
+function trackReady(k) { const T = TRACKS[k]; if (T.buf) return true; if (T.mp3 && !T.busy) { T.busy = 1; const b = atob(T.mp3), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); T.mp3 = ''; ac.decodeAudioData(u.buffer, d => { T.buf = d }, () => { }) } return false }
+function track(k) { const n = ac.currentTime; if (trackOn?.k === k) return; if (trackOn) { trackOn.g.gain.setTargetAtTime(.0001, n, .2); trackOn.s.stop(n + 1.4); trackOn = null } if (!k) return; const T = TRACKS[k], s = ac.createBufferSource(), g = ac.createGain(); s.buffer = T.buf; s.loop = true; s.loopStart = T.from; s.loopEnd = T.to; g.gain.setValueAtTime(T.vol, n); s.connect(g).connect(busM); s.start(n); trackOn = { k, s, g } }
 // called every frame. id picks the tune: every mission and every boss has its own
-function music(playing, era, zone, boss) { if (!ac || !SET.music) { song = null; return } duck.gain.setTargetAtTime(playing ? 1 : .4, ac.currentTime, .15); const id = era * 100 + zone * 10 + (boss ? 5 : 0) + 1; if (!song || song.id !== id) startSong(id, era, boss); if (song.t < ac.currentTime - .3) song.t = ac.currentTime + .05; let k = 0; while (song.t < ac.currentTime + .14 && k++ < 8) musicStep(song) }
+function music(playing, era, zone, boss) { if (!ac) return; if (!SET.music) { song = null; track(null); return } const a = trackReady('title'), b = trackReady('boss'), th = boss ? b && 'boss' : a && 'title'; duck.gain.setTargetAtTime(playing ? 1 : th ? .65 : .4, ac.currentTime, .15); track(th || null); if (th) { song = null; return } const id = era * 100 + zone * 10 + (boss ? 5 : 0) + 1; if (!song || song.id !== id) startSong(id, era, boss); if (song.t < ac.currentTime - .3) song.t = ac.currentTime + .05; let k = 0; while (song.t < ac.currentTime + .14 && k++ < 8) musicStep(song) }
