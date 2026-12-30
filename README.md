@@ -19,4 +19,4 @@ It works with an Xbox controller, a keyboard, or a touch screen. The controls ar
 
 ## Credits
 
-Pixel art made with PixelLab. Songs by Urban Struggle, made with musicai.ai. Built with Claude.
+Directed by UrbanStruggle. Created by Claude. Pixel art made with PixelLab. Songs made with musicai.ai.
