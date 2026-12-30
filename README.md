@@ -15,7 +15,7 @@ It works with an Xbox controller, a keyboard, or a touch screen. The controls ar
 | Where | What it is |
 | --- | --- |
 | `index.html` and everything beside it | **Player version.** This is the one to share. |
-| `dev-version/` | **DEV version, for testing only.** It has a Dev button that can jump to any mission or boss, turn off dying, and give endless ammo. |
+| `dev-version/` | **DEV version, for testing only.** It has a Dev button that can jump to any mission or boss, turn off dying, give endless ammo, and erase your progress. |
 
 ## Credits
 
