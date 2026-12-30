@@ -1,0 +1,22 @@
+# Operation Turnip
+
+A free pixel run-and-gun game that plays in your web browser. Evil turnips have a time machine. Fight them through five years, free the prisoners, and unlock the other heroes.
+
+## How to play
+
+1. Click the green **Code** button, then **Download ZIP**.
+2. Unzip it.
+3. Open **index.html** in your browser.
+
+It works with an Xbox controller, a keyboard, or a touch screen. The controls are listed under **How to play** on the title screen. The game starts at 30% volume, and you can change it in Options.
+
+## What's in here
+
+| Where | What it is |
+| --- | --- |
+| `index.html` and everything beside it | **Player version.** This is the one to share. |
+| `dev-version/` | **DEV version, for testing only.** It has a Dev button that can jump to any mission or boss, turn off dying, and give endless ammo. |
+
+## Credits
+
+Pixel art made with PixelLab. Built with Claude.
