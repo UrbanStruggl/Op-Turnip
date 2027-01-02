@@ -1,10 +1,10 @@
 // SOUND. Everything is made live, no sound files. Two volume channels: music and effects.
 // Every effect is a little different each time it plays, and the music is written as it goes, so it doesn't loop.
-// vol is the overall volume. It starts at 30% on purpose, so the game never blasts anyone's ears.
-const SET = { vol: .3, music: .6, sfx: .2, shake: 1, soft: false };
-// the three sound levels always start at the numbers above, every launch; only screen shake and softer explosions are remembered
-try { const o = JSON.parse(localStorage.getItem('uprising-set') || '{}'); for (const k of ['shake', 'soft']) if (k in o) SET[k] = o[k] } catch (e) { }
-const saveSet = () => { try { localStorage.setItem('uprising-set', JSON.stringify({ shake: SET.shake, soft: SET.soft })) } catch (e) { } };
+// vol is the overall volume. It starts at 10% on purpose, so the game never blasts anyone's ears.
+const SET = { vol: .1, music: .45, sfx: .2, shake: 1, soft: false, mouse: 1 };
+// the three sound levels always start at the numbers above, every launch; only screen shake, mouse speed and softer explosions are remembered
+try { const o = JSON.parse(localStorage.getItem('uprising-set') || '{}'); for (const k of ['shake', 'soft', 'mouse']) if (k in o) SET[k] = o[k] } catch (e) { }
+const saveSet = () => { try { localStorage.setItem('uprising-set', JSON.stringify({ shake: SET.shake, soft: SET.soft, mouse: SET.mouse })) } catch (e) { } };
 let ac = null, busA = null, busS = null, busM = null, duck = null, nb = null;
 const R1 = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), any = a => a[Math.floor(Math.random() * a.length)];
 function audioOn(ctx) { if (!ac) { try { ac = ctx || new (window.AudioContext || window.webkitAudioContext)() } catch (e) { return } const c = ac.createDynamicsCompressor(); c.threshold.value = -14; c.ratio.value = 5; c.attack.value = .004; c.release.value = .18; const lim = ac.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .001; lim.release.value = .12; busA = ac.createGain(); busA.gain.value = 0; c.connect(lim).connect(busA).connect(ac.destination); busA.gain.setTargetAtTime(SET.vol, ac.currentTime, .5); /* eases in, never starts with a bang */ busS = ac.createGain(); busM = ac.createGain(); duck = ac.createGain(); busS.connect(c); busM.connect(duck).connect(c); nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; volumes() } if (ac.resume && !ctx) ac.resume() }
